@@ -130,7 +130,7 @@ String create();
 }
 EmptyStringCreator methodRef = String::new;
 ```
-## built in functional interface 
+## Built-in functional interface 
 
 | Functional Interface | Return Type | Method Name | # of Parameters |
 |---|---|---|---|
