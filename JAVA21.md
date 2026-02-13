@@ -129,6 +129,7 @@ interface EmptyStringCreator {
 String create();
 }
 EmptyStringCreator methodRef = String::new;
+methodRef.create()
 ```
 ## Built-in functional interface 
 
