@@ -81,10 +81,6 @@ class Duckling {
 ```
 There are four formats for method references.
 * static methods
-* Instance methods on a particular object
-* Instance methods on a parameter to be determined at runtime
-* Constructors
-
 ```
 interface Converter {
 // type of math round will be taken from bellow methods's parameter type
@@ -96,4 +92,43 @@ Converter lambda = x -> Math.round(x);
 
 System.out.println(methodRef.round(100.1));
 ```
+
+* Instance methods on a particular object
+```
+interface StringStart {
+boolean beginningCheck(String prefix);
+}
+
+var str = "Zoo";
+StringStart methodRef = str::startsWith;
+StringStart stringStart = s -> str.startsWith(s);
+System.out.println(methodRef.beginningCheck("Hello, World!"));
+System.out.println(stringStart.beginningCheck("Hello World"));
+```
+* Bellow can be achieved  through lambda but can not be achieved using method reference
+```
+interface StringChecker {
+    boolean beginningCheck();
+}
+
+  StringChecker lambda = () -> str.startsWith("Zoo"); // will work
+        StringChecker methodRef1 = str::startsWith("Zoo"); // Compilation error
+        StringChecker methodRef2 = str::startsWith; // compilation error
+```
+* Instance methods on a parameter to be determined at runtime
+```
+interface StringParameterChecker {
+boolean check(String text);
+}
+StringParameterChecker methodRef = String::isEmpty;
+```
+* Constructors
+
+```
+interface EmptyStringCreator {
+String create();
+}
+EmptyStringCreator methodRef = String::new;
+```
+
 
