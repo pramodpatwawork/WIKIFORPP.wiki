@@ -61,3 +61,39 @@ public abstract int hashCode();
 public void rest();
 }
 ```
+
+### Method Reference
+
+```
+interface LearnToSpeak {
+    void speak(String sound);
+}
+
+class Duckling {
+    public static void makeSound(String sound) {
+        //LearnToSpeak learner = s -> System.out.println(s);
+        LearnToSpeak learner = System.out::println;
+        learner.speak(sound);
+        //DuckHelper.teacher(sound, learner);
+    }
+}
+
+```
+There are four formats for method references.
+* static methods
+* Instance methods on a particular object
+* Instance methods on a parameter to be determined at runtime
+* Constructors
+
+```
+interface Converter {
+// type of math round will be taken from bellow methods's parameter type
+long round(double num);
+}
+
+Converter methodRef = Math::round;
+Converter lambda = x -> Math.round(x);
+
+System.out.println(methodRef.round(100.1));
+```
+
