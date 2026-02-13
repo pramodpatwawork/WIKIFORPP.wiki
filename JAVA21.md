@@ -42,4 +42,22 @@ default void fall() {}
 static int getBackUp() { return 100; }
 private static boolean checkHeight() { return true; }
 }
+
+public interface Soar { // not a valid functional inteface as no class or interface can count object class method as abstract method
+abstract String toString();
+}
+
+public interface Dive { // valid functional interface as only dive will be considered as abstract method 
+String toString();
+public boolean equals(Object o);
+public abstract int hashCode();
+public void dive();
+}
+
+public interface Hibernate { // not a valid functional interface as equals method will not be considered as object class method, as it takes Hibernate class as object instead of Object, so count of abstract method will be 2
+String toString();
+public boolean equals(Hibernate o);
+public abstract int hashCode();
+public void rest();
+}
 ```
