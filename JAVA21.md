@@ -140,7 +140,7 @@ StringTwoParameterChecker lambda = (s, p) -> s.startsWith(p);
 System.out.println(methodRef.check("Zoo", "A")); // false
 
 ```
-## Built-in functional interface 
+### Built-in functional interface 
 
 | Functional Interface | Return Type | Method Name | # of Parameters |
 |---|---|---|---|
@@ -156,4 +156,17 @@ System.out.println(methodRef.check("Zoo", "A")); // false
 
 
 
+#### Supplier 
+* A Supplier is used when you want to generate or supply values without taking any input. 
+```
+@FunctionalInterface
+public interface Supplier<T> {
+T get();
+}
+Supplier<LocalDate> s2 = () -> LocalDate.now()
+LocalDate d2 = s2.get()
+System.out.println(d2);  // 2025-02-20
+```
 
+#### Consumer and Bi Consumer
+* You use a Consumer when you want to do something with a parameter but not return anything. BiConsumer does the same thing, except that it takes two parameters
