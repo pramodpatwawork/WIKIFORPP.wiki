@@ -1,3 +1,4 @@
+## Lambda and Functional Interface
 ### Lambda expression
 
 | Lambda Expression | Number |
@@ -373,3 +374,19 @@ public void variables(int a) {
 | Local variable | Allowed if final or effectively final |
 | Method parameter | Allowed if final or effectively final |
 | Lambda parameter | Allowed |
+
+## Optional
+
+### Initialization
+```
+Optional.empty() // initialize with empty or null
+
+Optional.of(value/expression) // creating optional of a value of expression i.e.  Optional.of((double) sum / scores.length)
+
+Optional o = (value == null) ? Optional.empty() : Optional.of(value) // cab be replaced with bellow factory method
+|
+Optional o = Optional.ofNullable(value)
+ 
+```
+### Usage Methods 
+
