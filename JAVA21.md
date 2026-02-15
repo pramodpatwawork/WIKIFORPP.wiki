@@ -188,3 +188,46 @@ BiConsumer<String, Integer> b2 = (k, v) -> map.put(k, v)
 var map = new HashMap<String, Integer>();
 b2.accept("chick", 1);
 ```
+
+#### Predicate and BiPredicate
+* Predicate is often used when filtering or matching. Both are common operations. A BiPredicate is just like a Predicate, except that it takes two parameters instead of one
+```
+@FunctionalInterface
+public interface Predicate<T> {
+boolean test(T t);
+// omitted default and static methods
+}
+Predicate<String> p2 = x -> x.isEmpty()
+System.out.println(p2.test(""));  // true
+
+@FunctionalInterface
+public interface BiPredicate<T, U> {
+boolean test(T t, U u);
+// omitted default methods
+}
+BiPredicate<String, String> b2 =(string, prefix) -> string.startsWith(prefix)
+System.out.println(b2.test("pramod", "pra")); // true
+
+```
+
+#### Function and BiFunction
+* A Function is responsible for turning one parameter into a value of a potentially different type and returning it. Similarly, a BiFunction is responsible for turning two parameters into a value and returning it
+
+```
+@FunctionalInterface
+public interface Function<T, R> {
+R apply(T t);
+// omitted default and static methods
+}
+Function<String, Integer> f2 = x -> x.length();
+System.out.println(f2.apply("cluck"));  // 5
+
+@FunctionalInterface
+public interface BiFunction<T, U, R> {
+R apply(T t, U u);
+// omitted default method
+}
+BiFunction<String, String, String> b2 = (string, toAdd) -> string.concat(toAdd);
+System.out.println(b2.apply("baby ", "pp"));  // baby pp
+
+```
