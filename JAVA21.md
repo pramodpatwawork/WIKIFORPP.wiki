@@ -363,3 +363,6 @@ public void variables(int a) {
         } // does not compile as required ";" at the end of statement 
     }
 ```
+
+* Rules for accessing a variable from a lambda body inside a method
+
