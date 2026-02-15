@@ -231,3 +231,22 @@ BiFunction<String, String, String> b2 = (string, toAdd) -> string.concat(toAdd);
 System.out.println(b2.apply("baby ", "pp"));  // baby pp
 
 ```
+#### UnaryOperator and BinaryOperator 
+* UnaryOperator and BinaryOperator are special cases of a Function. They require all type parameters to be the same type. A UnaryOperator transforms its value into one of the same types
+
+```
+@FunctionalInterface
+public interface UnaryOperator<T> extends Function<T, T> { 
+// omitted static method
+}
+UnaryOperator<String> u2 = x -> x.toUpperCase();
+
+@FunctionalInterface
+public interface BinaryOperator<T> extends BiFunction<T, T, T> 
+{
+// omitted static methods 
+}
+BinaryOperator<String> b2 = (string, toAdd) ->  string.concat(toAdd);
+```
+
+## Methods/Operations can be used to combine results of two or more functional interface 
