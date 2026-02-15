@@ -381,11 +381,12 @@ public void variables(int a) {
 ```
 Optional.empty() // initialize with empty or null
 
-Optional.of(value/expression) // creating optional of a value of expression i.e.  Optional.of((double) sum / scores.length)
+Optional.of(value/expression) 
+// creating optional of a value of expression i.e.  Optional.of((double) sum / scores.length), method will throw exception if initialized with null i.e Optional.of(null) -> will throw java.lang.NullPointerException
 
 Optional o = (value == null) ? Optional.empty() : Optional.of(value) // cab be replaced with bellow factory method
 |
-Optional o = Optional.ofNullable(value)
+Optional o = Optional.ofNullable(value) // will not throw null pointer if will be initialized with null value
  
 ```
 ### Usage Methods 
