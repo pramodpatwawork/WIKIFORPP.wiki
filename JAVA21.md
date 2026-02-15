@@ -249,4 +249,13 @@ public interface BinaryOperator<T> extends BiFunction<T, T, T>
 BinaryOperator<String> b2 = (string, toAdd) ->  string.concat(toAdd);
 ```
 
-## Methods/Operations can be used to combine results of two or more functional interface 
+### Methods/Operations can be used to combine results of two or more functional interface 
+| Interface | Instance Method | Method Parameters | Method name | Return Type |
+|-----------|-----------------|-------------------|-------------|-------------|
+| Consumer | Consumer | andThen() | andThen() | Consumer |
+| Function | Function | compose() | compose() | Function |
+| Function | Function | andThen() | andThen() | Function |
+| Predicate | Predicate | and() | and() | Predicate |
+| Predicate | Predicate | negate() | negate() | Predicate |
+| Predicate | Predicate | or() | or() | Predicate |
+
