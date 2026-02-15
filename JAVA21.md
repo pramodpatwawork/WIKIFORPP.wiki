@@ -249,7 +249,8 @@ public interface BinaryOperator<T> extends BiFunction<T, T, T>
 BinaryOperator<String> b2 = (string, toAdd) ->  string.concat(toAdd);
 ```
 
-### Methods/Operations can be used to combine results of two or more functional interface 
+### Functional Interface Chaining 
+* Methods/Operations can be used to combine results of two or more functional interface 
 | Interface | Instance Method | Method Parameters | Method name | Return Type |
 |-----------|-----------------|-------------------|-------------|-------------|
 | Consumer | Consumer | andThen() | andThen() | Consumer |
@@ -259,3 +260,28 @@ BinaryOperator<String> b2 = (string, toAdd) ->  string.concat(toAdd);
 | Predicate | Predicate | negate() | negate() | Predicate |
 | Predicate | Predicate | or() | or() | Predicate |
 
+* Predicate
+```
+Predicate<Integer> greaterThan10 = i -> i > 10;
+Predicate<Integer> lessThan20 = i -> i < 20;
+boolean result = greaterThan10.and(lessThan20).test(15); // true
+boolean negatedResult = greaterThan10.and(lessThan20).negate().test(15); // false
+System.out.println(result); // true
+System.out.println(negatedResult); // false
+```
+* Consumer
+```
+Consumer<String> c1 = x -> System.out.print("1: " + x);
+Consumer<String> c2 = x -> System.out.print(",2: " + x);
+Consumer<String> combined = c1.andThen(c2);
+combined.accept("Annie");  // 1: Annie,2: Annie
+
+```
+* Function
+```
+Function<Integer, Integer> before = x -> x + 1;
+Function<Integer, Integer> after = x -> x * 2;
+Function<Integer, Integer> combined = after.compose(before);
+System.out.println(combined.apply(3));   // 8
+
+```
