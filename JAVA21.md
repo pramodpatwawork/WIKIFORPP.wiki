@@ -366,3 +366,10 @@ public void variables(int a) {
 
 * Rules for accessing a variable from a lambda body inside a method
 
+| Variable Type | Rule |
+|---|---|
+| Instance variable | Allowed |
+| Static variable | Allowed |
+| Local variable | Allowed if final or effectively final |
+| Method parameter | Allowed if final or effectively final |
+| Lambda parameter | Allowed |
