@@ -308,3 +308,39 @@ System.out.println(combined.apply(3));   // 8
 | DoubleBinaryOperator | double | applyAsDouble | 2 (double, double) |
 | IntBinaryOperator | int | applyAsInt | 2 (int, int) |
 | LongBinaryOperator | long | applyAsLong | 2 (long, long) |
+
+### Use cases while passing arguments to lambda
+
+* Valid cases
+```
+Predicate<String> p = x -> true; // Correct x will be considered as type String
+Predicate<String> p = (var x) -> true; // Correct x will be type String
+Predicate<String> p = (String x) -> true; // Correct as x is explicitly declared
+
+// Correct as consumer is of type Integer
+public void whatAmI() {
+consume((var x) -> System.out.print(x), 123);
+}
+public void consume(Consumer<Integer> c, int num) {
+c.accept(num);
+}
+///
+// Correct as x and y will be of type List which is Integer
+public void counts(List<Integer> list) {
+list.sort((var x, var y) -> x.compareTo(y));
+}
+
+// Valid we can declare arguments as final as well as can specify any annotation
+
+public void counts(List<Integer> list) {
+list.sort((final var x, @Deprecated var y) -> 
+x.compareTo(y));
+}
+```
+* Invalid cases
+```
+(var x, y) -> "Hello" // DOES NOT COMPILE, required var to remove from first argument, you should be consistent with type declaration
+(var x, Integer y) -> true  // DOES NOT COMPILE, either use var or type
+(String x, var y, Integer z) -> true   // DOES NOT COMPILE, either use var or type
+(Integer x, y) -> "goodbye" // DOES NOT COMPIL, either declare type of all args or no for anyone
+```
