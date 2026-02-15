@@ -131,8 +131,10 @@ String create();
 EmptyStringCreator methodRef = String::new;
 methodRef.create()
 
-//Static method reference With two parameters
+```
 
+* Static method reference With two parameters
+```
 StringTwoParameterChecker methodRef = String::startsWith;
 StringTwoParameterChecker lambda = (s, p) -> s.startsWith(p);
 System.out.println(methodRef.check("Zoo", "A")); // false
