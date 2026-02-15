@@ -348,3 +348,18 @@ x.compareTo(y));
 (String x, var y, Integer z) -> true   // DOES NOT COMPILE, either use var or type
 (Integer x, y) -> "goodbye" // DOES NOT COMPIL, either declare type of all args or no for anyone
 ```
+* Local variable invalid cases 
+
+```
+(a, b) -> { int a = 0; return 5; }     // DOES NOT COMPILE, as parameter variable cannot be redeclared as local variable
+
+
+public void variables(int a) {
+        int b = 1;
+        Predicate<Integer> p1 = a -> { // Does not compile as method parameter cannot be reuses as lambda parameter
+            int b = 0; // does not compile as method local varaible can not be redeclared as lambda local variable
+            int c = 0;
+            return b == c; 
+        } // does not compile as required ";" at the end of statement 
+    }
+```
