@@ -285,3 +285,26 @@ Function<Integer, Integer> combined = after.compose(before);
 System.out.println(combined.apply(3));   // 8
 
 ```
+
+### Functional interfaces for primitive types
+
+| Functional Interfaces | Return Type | Single Abstract Method | # of Parameters |
+|---|---|---|---|
+| DoubleSupplier | double | getAsDouble | 0 |
+| IntSupplier | int | getAsInt | 0 |
+| LongSupplier | long | getAsLong | 0 |
+| DoubleConsumer | void | accept | 1 (double) |
+| IntConsumer | void | accept | 1 (int) |
+| LongConsumer | void | accept | 1 (long) |
+| DoublePredicate | boolean | test | 1 (double) |
+| IntPredicate | boolean | test | 1 (int) |
+| LongPredicate | boolean | test | 1 (long) |
+| DoubleFunction<R> | R | apply | 1 (double) |
+| IntFunction<R> | R | apply | 1 (int) |
+| LongFunction<R> | R | apply | 1 (long) |
+| DoubleUnaryOperator | double | applyAsDouble | 1 (double) |
+| IntUnaryOperator | int | applyAsInt | 1 (int) |
+| LongUnaryOperator | long | applyAsLong | 1 (long) |
+| DoubleBinaryOperator | double | applyAsDouble | 2 (double, double) |
+| IntBinaryOperator | int | applyAsInt | 2 (int, int) |
+| LongBinaryOperator | long | applyAsLong | 2 (long, long) |
