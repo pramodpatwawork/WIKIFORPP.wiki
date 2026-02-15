@@ -170,3 +170,21 @@ System.out.println(d2);  // 2025-02-20
 
 #### Consumer and Bi Consumer
 * You use a Consumer when you want to do something with a parameter but not return anything. BiConsumer does the same thing, except that it takes two parameters
+```
+@FunctionalInterface
+public interface Consumer<T> {
+void accept(T t);
+// omitted default method
+}
+Consumer<String> c2 = x -> System.out.println(x)
+c2.accept("Annie"); // Annie
+
+@FunctionalInterface
+public interface BiConsumer<T, U> {
+void accept(T t, U u);
+// omitted default method
+}
+BiConsumer<String, Integer> b2 = (k, v) -> map.put(k, v)
+var map = new HashMap<String, Integer>();
+b2.accept("chick", 1);
+```
