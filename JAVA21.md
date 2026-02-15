@@ -250,7 +250,9 @@ BinaryOperator<String> b2 = (string, toAdd) ->  string.concat(toAdd);
 ```
 
 ### Functional Interface Chaining 
+
 * Methods/Operations can be used to combine results of two or more functional interface 
+
 | Interface | Instance Method | Method Parameters | Method name | Return Type |
 |-----------|-----------------|-------------------|-------------|-------------|
 | Consumer | Consumer | andThen() | andThen() | Consumer |
@@ -309,9 +311,11 @@ System.out.println(combined.apply(3));   // 8
 | IntBinaryOperator | int | applyAsInt | 2 (int, int) |
 | LongBinaryOperator | long | applyAsLong | 2 (long, long) |
 
+
 ### Use cases while passing arguments to lambda
 
 * Valid cases
+
 ```
 Predicate<String> p = x -> true; // Correct x will be considered as type String
 Predicate<String> p = (var x) -> true; // Correct x will be type String
