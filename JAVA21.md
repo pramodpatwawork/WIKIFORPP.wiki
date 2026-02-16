@@ -401,4 +401,17 @@ Optional o = Optional.ofNullable(value) // will not throw null pointer if will b
 | `orElseGet(Supplier s)` | Returns result of calling Supplier | Returns value |
 | `orElseThrow(Supplier s)` | Throws exception created by calling Supplier | Returns value |
 
+## Streams
 
+* Source: Where the stream comes from.
+* Intermediate operations: Transforms the stream into another one. There can be as few or as many intermediate operations as you’d like. Since streams use lazy evaluation, the intermediate operations do not run until the terminal operation runs.
+* Terminal operation: Produces a result. Since streams can be used only once, the stream is no longer valid after a terminal operation completes
+* Intermediate vs. terminal operations
+
+| Characteristic | Intermediate operation | Terminal operation |
+|---|---|---|
+| Required part of useful pipeline? | No | Yes |
+| Can exist multiple times in pipeline? | Yes | No |
+| Return type is stream type? | Yes | No |
+| Executed upon method call? | No | Yes |
+| Stream valid after call? | Yes | No |
