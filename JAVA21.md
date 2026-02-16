@@ -417,3 +417,15 @@ A stream in Java is a sequence of data. A stream pipeline consists of the operat
 | Return type is stream type? | Yes | No |
 | Executed upon method call? | No | Yes |
 | Stream valid after call? | Yes | No |
+
+### Creating Stream or Source Methods
+
+| Method | Finite or infinite? | Notes | Example |
+|--------|-------------------|-------|------|
+| `Stream.empty()` | Finite | Creates Stream with zero elements. |Stream<String> empty = Stream.empty();|
+| `Stream.of(varargs)` | Finite | Creates Stream with elements listed. | Stream<Integer> fromArray = Stream.of(1, 2, 3); |
+| `coll.stream()` | Finite | Creates Stream from Collection. | Stream<String> fromList = list.stream(); |
+| `coll.parallelStream()` | Finite | Creates Stream from Collection where the stream can run in parallel. | Stream<String> fromListParallel = list.parallelStream(); |
+| `Stream.generate(supplier)` | Infinite | Creates Stream by calling Supplier for each element upon request. | Stream<Double> randoms = Stream.generate(Math::random); |
+| `Stream.iterate(seed, unaryOperator)` | Infinite | Creates Stream by using seed for first element and then calling UnaryOperator for each subsequent element upon request. |  Stream<Integer> oddNumbers = Stream.iterate(1, n -> n + 2); |
+| `Stream.iterate(seed, predicate, unaryOperator)` | Finite or infinite | Creates Stream by using seed for first element and then calling UnaryOperator for each subsequent element upon request. Stops if Predicate returns false. |  Stream<Integer> oddNumbers = Stream.iterate(1, n -> n < 15, n -> n + 2); |
