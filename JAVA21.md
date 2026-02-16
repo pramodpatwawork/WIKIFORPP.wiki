@@ -402,6 +402,7 @@ Optional o = Optional.ofNullable(value) // will not throw null pointer if will b
 | `orElseThrow(Supplier s)` | Throws exception created by calling Supplier | Returns value |
 
 ## Streams
+A stream in Java is a sequence of data. A stream pipeline consists of the operations that run on a stream to produce a result
 
 * Source: Where the stream comes from.
 * Intermediate operations: Transforms the stream into another one. There can be as few or as many intermediate operations as you’d like. Since streams use lazy evaluation, the intermediate operations do not run until the terminal operation runs.
