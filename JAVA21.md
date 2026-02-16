@@ -9,7 +9,7 @@
 | (x, y) -> { return x.startsWith("test"); } | 2 |
 | (String x, String y) -> x.startsWith("test") | 2 |
 
-* Lambda can not be assigned to VAR as context of VAR and lambda is unknown
+* Lambda can not be assigned to VAR as context of VAR and lambda is unknown (ignore as required further study)
 
 ### Functional interface
 A functional interface is an interface that contains a single abstract method (SAM)
