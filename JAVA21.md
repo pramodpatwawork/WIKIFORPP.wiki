@@ -284,7 +284,8 @@ combined.accept("Annie");  // 1: Annie,2: Annie
 ```
 Function<Integer, Integer> before = x -> x + 1;
 Function<Integer, Integer> after = x -> x * 2;
-Function<Integer, Integer> combined = after.compose(before);
+Function<Integer, Integer> combined = after.compose(before); // compose apply before first and then after f.compose(g) -> apply g before f
+Function<Integer, Integer> combined1 = before.andThen(after); // f.andThen(g) -> apply f before g
 System.out.println(combined.apply(3));   // 8
 
 ```
