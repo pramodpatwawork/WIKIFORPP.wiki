@@ -459,7 +459,6 @@ Optional<String> min = s.min((s1, s2) -> s1.length() - s2.length()); // comparat
 ```
 Stream<String> s = Stream.of("monkey", "gorilla", "bonobo");
 Stream<String> infinite = Stream.generate(() -> "chimp"); --> infinite stream
-s.findAny().ifPresent(System.out::println); // monkey (usually)
+s.findFirst().ifPresent(System.out::println); // monkey
 infinite.findAny().ifPresent(System.out::println); // chimp --> will terminate infinite stream
-infinite.findFirst().ifPresent(System.out::println); // chimp --> will terminate infinite stream
 ```
