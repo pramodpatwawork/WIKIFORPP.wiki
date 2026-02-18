@@ -430,3 +430,26 @@ A stream in Java is a sequence of data. A stream pipeline consists of the operat
 | `Stream.generate(supplier)` | Infinite | Creates Stream by calling Supplier for each element upon request. | Stream<Double> randoms = Stream.generate(Math::random); |
 | `Stream.iterate(seed, unaryOperator)` | Infinite | Creates Stream by using seed for first element and then calling UnaryOperator for each subsequent element upon request. |  Stream<Integer> oddNumbers = Stream.iterate(1, n -> n + 2); |
 | `Stream.iterate(seed, predicate, unaryOperator)` | Finite or infinite | Creates Stream by using seed for first element and then calling UnaryOperator for each subsequent element upon request. Stops if Predicate returns false. |  Stream<Integer> oddNumbers = Stream.iterate(1, n -> n < 15, n -> n + 2); |
+
+### Terminal Methods
+
+#### Count
+```
+Stream<String> s = Stream.of("monkey", "gorilla", "bonobo");
+System.out.println(s.count()); // 3
+
+```
+
+#### Min and Max
+
+```
+public Optional<T> min(Comparator<? super T> comparator)
+public Optional<T> max(Comparator<? super T> comparator)
+
+Stream<String> s = Stream.of("monkey", "ape", "bonobo");
+min.ifPresent(System.out::println); // ape
+
+Optional<String> min = s.min((s1, s2) -> s1.length() - s2.length()); // comparator inside will sort stream of String in ascending order and logic will pick top one from the list, if list will be sort in descending order i.e. s2.length() > s1.length() then min value will be changed to monkey the bottom one in list
+
+//same logic will be applied for max as well 
+```
