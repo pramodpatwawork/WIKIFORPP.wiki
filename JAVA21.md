@@ -623,4 +623,42 @@ System.out.println(count);
 
 ```
 
-####
+#### Stream Optimizing
+
+```
+// bellow operation will run infitely and required java process to be killed.
+Stream.generate(() -> "Elsa")
+.filter(n -> n.length() == 4)
+.sorted()  // sorted function wait until all elements of streams or not getting processed before passing to limit, that will make it infinite processing
+.limit(2)
+.forEach(System.out::println);
+
+// bellow one is correct usage
+Stream.generate(() -> "Elsa")
+.filter(n -> n.length() == 4)
+.limit(2)
+.sorted()
+.forEach(System.out::println);
+
+// bellow operatio will also run infite time as filter will never filterout any output which will not meet to limit 2
+
+Stream.generate(() -> "Olaf Lazisson")
+.filter(n -> n.length() == 4)
+.limit(2)
+.sorted()
+.forEach(System.out::println);
+
+```
+
+### premitive Streams
+
+* IntStream: Used for the primitive types int, short, byte, and char
+* LongStream: Used for the primitive type long
+* DoubleStream: Used for the primitive types double and float
+
+```
+IntStream intStream = IntStream.of(1, 2, 3);
+OptionalDouble avg = intStream.average();
+System.out.println(avg.getAsDouble()); // 2.0
+
+```
