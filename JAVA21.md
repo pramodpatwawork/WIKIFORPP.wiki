@@ -685,4 +685,12 @@ varargs.forEach(System.out::println)
 Stream<String> objStream = Stream.of("penguin", "fish");
 IntStream intStream = objStream.mapToInt(s -> s.length());
 ```
+* SummaryStatistics allow to perform multiple operations on output, like min, max,sum, average in same time without getting stream invalid.
 
+```
+IntStream ints = IntStream.of(3, 5, 7, 9, 11);
+        IntSummaryStatistics stats = ints.summaryStatistics();
+        if (stats.getCount() == 0) throw new RuntimeException();
+        System.out.println(stats.getMax());
+        System.out.println(stats.`getMin());
+```
