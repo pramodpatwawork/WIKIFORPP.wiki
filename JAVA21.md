@@ -706,3 +706,28 @@ cats.add("KC");
 System.out.println(stream.count()); // Stream will be initialized here with terminal operation so list of 3 elements will be taken
 
 ```
+
+### Exception handling
+
+```
+// For bellow method which is throwing checked exception
+
+private static List<String> create() throws IOException {
+throw new IOException();
+}
+
+// bellow code will not comple as lambda does not support thorows declaration
+Supplier<List<String>> s = TestExample::create;
+
+// bellow is the way to handle checked exception
+
+// handle checked exception inside a method
+private static List<String> createSafe() {
+try {
+return ExceptionCaseStudy.create();
+} catch (IOException e) {
+throw new RuntimeException(e);
+} }
+// call safe method rather than directly calling method thorwing checked exception
+Supplier<List<String>> s = TestExample::createSafe;            
+```
