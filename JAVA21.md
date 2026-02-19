@@ -495,7 +495,7 @@ for (Integer i : s) {} // DOES NOT COMPILE
 ```
 
 #### Reduce
-
+* perform aggregation on stream.
 ````
 public T reduce(T identity, BinaryOperator<T> accumulator)
 
@@ -515,6 +515,18 @@ Stream<String> stream1  = strArrayList.parallelStream();
 int length = stream1.reduce(0, (i, s) -> i+s.length(), (a, b) -> a+b);
 System.out.println(length); // 5
 
-
-
 ````
+
+#### Collecting
+* The collect() method is a special type of reduction called a mutable reduction
+public <R> R collect(Supplier<R> supplier,BiConsumer<R, ? super T> accumulator,BiConsumer<R, R> combiner)
+
+```
+Stream<String> stream = Stream.of("w", "o", "l", "f");
+StringBuilder word = stream.collect(
+StringBuilder::new, // genrating string builder using supplier
+StringBuilder::append, // mutable append using consumer 
+StringBuilder::append); // appending intermediate results in case of parrallel stream
+```
+
+
