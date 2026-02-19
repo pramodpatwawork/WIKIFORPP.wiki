@@ -535,4 +535,61 @@ stream.collect(Collectors.toCollection(TreeSet::new));
 System.out.println(set); // [f, l, o, w]
 ```
 
+### Intermediate Operations
 
+#### Filtering
+
+```
+public Stream<T> filter(Predicate<? super T> predicate)
+
+Stream<String> s = Stream.of("monkey", "gorilla", "bonobo");
+s.filter(x -> x.startsWith("m"))
+.forEach(System.out::print); // monkey
+
+```
+#### Disctinct (remove duplicate)
+
+```
+Stream<String> s = Stream.of("duck", "duck", "duck", "goose");
+s.distinct().forEach(System.out::print); // duckgoose
+
+``` 
+#### limit and skip (restrict stream)
+
+```
+Stream<Integer> s = Stream.iterate(1, n -> n + 1); // infinite stream
+s.skip(5) // will skip first 5
+.limit(2) // will limit to count 2
+.forEach(System.out::print); // 67
+```
+
+#### map and flatmap
+
+```
+public <R> Stream<R> map(Function<? super T, ? extends R> mapper)
+
+Stream<String> s = Stream.of("monkey", "gorilla", "bonobo");
+s.map(String::length).forEach(System.out::print); // 676
+
+public <R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
+
+List<String> zero = List.of();
+var one = List.of("Bonobo");
+var two = List.of("Mama Gorilla", "Baby Gorilla");
+Stream<List<String>> animals = Stream.of(zero, one, two);
+animals.flatMap(m -> m.stream()) // flatmap will process/iterate on stream of list, and list converted to stream and returned from function
+.forEach(System.out::println); // for each will be processed on stream retiurned by flatmap
+Output will be for above example
+
+"inside flatmap []
+foreach : will not have anything to process and print
+
+inside flatmap [Bonobo]
+foreach will process one element
+Bonobo 
+
+inside flatmap [Mama Gorilla, Baby Gorilla]
+for each output
+Mama Gorilla
+Baby Gorilla
+```
