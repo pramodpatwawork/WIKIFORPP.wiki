@@ -527,6 +527,12 @@ StringBuilder word = stream.collect(
 StringBuilder::new, // genrating string builder using supplier
 StringBuilder::append, // mutable append using consumer 
 StringBuilder::append); // appending intermediate results in case of parrallel stream
+
+// using Collectors
+Stream<String> stream = Stream.of("w", "o", "l", "f");
+TreeSet<String> set =
+stream.collect(Collectors.toCollection(TreeSet::new));
+System.out.println(set); // [f, l, o, w]
 ```
 
 
