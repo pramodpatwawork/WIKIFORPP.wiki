@@ -454,7 +454,7 @@ Optional<String> min = s.min((s1, s2) -> s1.length() - s2.length()); // comparat
 //same logic will be applied for max as well 
 ```
 
-## findAny(), findFirst()
+#### findAny(), findFirst()
 
 ```
 Stream<String> s = Stream.of("monkey", "gorilla", "bonobo");
@@ -462,3 +462,51 @@ Stream<String> infinite = Stream.generate(() -> "chimp"); --> infinite stream
 s.findFirst().ifPresent(System.out::println); // monkey
 infinite.findAny().ifPresent(System.out::println); // chimp --> will terminate infinite stream
 ```
+
+#### Match functions
+
+```
+public boolean anyMatch(Predicate <? super T> predicate)
+public boolean allMatch(Predicate <? super T> predicate)
+public boolean noneMatch(Predicate <? super T> predicate)
+
+// Examples
+var list = List.of("monkey", "2", "chimp");
+Predicate<String> pred = x -> Character.isLetter(x.charAt(0));
+
+System.out.println(list.stream().anyMatch(pred)); // true - does any of the element of list matches predicate condition?
+System.out.println(list.stream().allMatch(pred)); // false - does all of the elements of the list matches predicate contition?
+System.out.println(list.stream().noneMatch(pred)); // false - does none of the element of list matches predicate condition?
+
+```
+#### forEach
+
+```
+public void forEach(Consumer<? super T> action) 
+
+Stream<String> s = Stream.of("Monkey", "Gorilla", "Bonobo");
+// s.forEach(x-> System.out.print(x));
+s.forEach(System.out::print); //MonkeyGorillaBonobo
+
+// it is not same as traditional forEach "for(String car: carArray)" but terminal operation for stream
+Stream<Integer> s = Stream.of(1);
+for (Integer i : s) {} // DOES NOT COMPILE
+
+```
+
+#### Reduce
+
+````
+public T reduce(T identity, BinaryOperator<T> accumulator)
+
+identity : initial value will be used in accumulator, in bellow example "" is used as initial value to concat string
+
+Stream<String> stream = Stream.of("w", "o", "l", "f");
+String word = stream.reduce("", String::concat);
+System.out.println(word); // wolf
+
+public Optional<T> reduce(BinaryOperator<T> accumulator)
+public <U> U reduce(U identity,BiFunction<U,? super T,U> accumulator,BinaryOperator<U> combiner)
+
+
+````
