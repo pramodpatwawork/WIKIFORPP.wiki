@@ -694,3 +694,15 @@ IntStream ints = IntStream.of(3, 5, 7, 9, 11);
         System.out.println(stats.getMax());
         System.out.println(stats.`getMin());
 ```
+
+#### Advance concepts
+```
+// Results will be 3  for bellow code snipt as stream is lazy and wll be evluated only when terminal opration will be performed
+var cats = new ArrayList<String>();
+cats.add("Annie");
+cats.add("Ripley");
+var stream = cats.stream(); // stream will not be initialized
+cats.add("KC");
+System.out.println(stream.count()); // Stream will be initialized here with terminal operation so list of 3 elements will be taken
+
+```
