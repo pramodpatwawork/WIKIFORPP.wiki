@@ -505,8 +505,16 @@ Stream<String> stream = Stream.of("w", "o", "l", "f");
 String word = stream.reduce("", String::concat);
 System.out.println(word); // wolf
 
-public Optional<T> reduce(BinaryOperator<T> accumulator)
-public <U> U reduce(U identity,BiFunction<U,? super T,U> accumulator,BinaryOperator<U> combiner)
+public Optional<T> reduce(BinaryOperator<T> accumulator) // this function is without initial value/identity so could be empty/null as it is optional.
+
+public <U> U reduce(U identity,BiFunction<U,? super T,U> accumulator,BinaryOperator<U> combiner) 
+* Second parameter is accumelator which accept second parameter of diffrent type transform and return result for accumelation
+* Third paramter does nothing for stream but works for parrallel stream to combine subtotal.
+List<String> strArrayList = Arrays.asList("w", "o", "l", "f!");
+Stream<String> stream1  = strArrayList.parallelStream();
+int length = stream1.reduce(0, (i, s) -> i+s.length(), (a, b) -> a+b);
+System.out.println(length); // 5
+
 
 
 ````
