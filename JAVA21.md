@@ -662,3 +662,15 @@ OptionalDouble avg = intStream.average();
 System.out.println(avg.getAsDouble()); // 2.0
 
 ```
+#### methods
+
+| Method | Primitive Streams | Description |
+|--------|-------------------|-------------|
+| `average()` | IntStream, LongStream, DoubleStream | Arithmetic mean of elements |
+| `boxed()` | IntStream, LongStream, DoubleStream | Stream<T> where T is wrapper class associated with primitive value |
+| `max()` | IntStream, LongStream, DoubleStream | Maximum element of stream (returns OptionalInt, OptionalLong, OptionalDouble respectively) |
+| `min()` | IntStream, LongStream, DoubleStream | Minimum element of stream (returns OptionalInt, OptionalLong, OptionalDouble respectively) |
+| `range(int a, int b)` or `range(long a, long b)` | IntStream, LongStream | Returns primitive stream from a (inclusive) to b (exclusive) |
+| `rangeClosed(int a, int b)` or `rangeClosed(long a, long b)` | IntStream, LongStream | Returns primitive stream from a (inclusive) to b (inclusive) |
+| `sum()` | IntStream, LongStream, DoubleStream | Returns sum of elements in stream |
+| `summaryStatistics()` | IntStream, LongStream, DoubleStream | Returns object containing numerous stream statistics such as average, min, max, etc. (IntSummaryStatistics, LongSummaryStatistics, DoubleSummaryStatistics) |
