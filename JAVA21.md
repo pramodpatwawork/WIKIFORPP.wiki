@@ -595,7 +595,7 @@ for each output
 Mama Gorilla
 Baby Gorilla
 ```
-* flatMap vs map, technical difference is flatmap return stream for further processing where map return value for further processing
+* flatMap vs map, technical difference is flatmap return stream of internal collection for further processing where map return stream of single mapped element for further processing
 
 #### Sort
 
@@ -661,6 +661,11 @@ IntStream intStream = IntStream.of(1, 2, 3);
 OptionalDouble avg = intStream.average();
 System.out.println(avg.getAsDouble()); // 2.0
 
+DoubleStream varargs = DoubleStream.of(1.0, 1.1, 1.2);
+varargs.forEach(System.out::println)
+
+
+
 ```
 #### methods
 
@@ -674,3 +679,10 @@ System.out.println(avg.getAsDouble()); // 2.0
 | `rangeClosed(int a, int b)` or `rangeClosed(long a, long b)` | IntStream, LongStream | Returns primitive stream from a (inclusive) to b (inclusive) |
 | `sum()` | IntStream, LongStream, DoubleStream | Returns sum of elements in stream |
 | `summaryStatistics()` | IntStream, LongStream, DoubleStream | Returns object containing numerous stream statistics such as average, min, max, etc. (IntSummaryStatistics, LongSummaryStatistics, DoubleSummaryStatistics) |
+
+* Mapping function mapToInt, that means return type of map should be an intStream same will be true to long and double
+```
+Stream<String> objStream = Stream.of("penguin", "fish");
+IntStream intStream = objStream.mapToInt(s -> s.length());
+```
+
