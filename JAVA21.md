@@ -529,6 +529,8 @@ StringBuilder::append, // mutable append using consumer
 StringBuilder::append); // appending intermediate results in case of parrallel stream
 
 // using Collectors
+collect(Collector<? super T,A,R> collector)
+
 Stream<String> stream = Stream.of("w", "o", "l", "f");
 TreeSet<String> set =
 stream.collect(Collectors.toCollection(TreeSet::new));
@@ -593,3 +595,32 @@ for each output
 Mama Gorilla
 Baby Gorilla
 ```
+* flatMap vs map, technical difference is flatmap return stream for further processing where map return value for further processing
+
+#### Sort
+
+```
+public Stream<T> sorted() // natural order sorting
+
+Stream<String> s = Stream.of("brown-", "bear-");
+s.sorted().forEach(System.out::print); // bear-brown-
+
+public Stream<T> sorted(Comparator<? super T> comparator) // sorting using comparator
+
+Stream<String> s = Stream.of("brown bear-", "grizzly-");
+s.sorted(Comparator.reverseOrder()).forEach(System.out::print); // grizzly-brown bear-
+
+```
+#### Stream Debug
+
+* The peek() method is our final intermediate operation. It is useful for debugging because it allows us to perform a stream operation without changing the stream
+
+```
+var stream = Stream.of("black bear", "brown bear", "grizzly");
+public Stream<T> peek(Consumer<? super T> action)
+long count = stream.filter(s -> s.startsWith("g")).peek(System.out::println).count(); // grizzly
+System.out.println(count);
+
+```
+
+####
