@@ -595,7 +595,7 @@ for each output
 Mama Gorilla
 Baby Gorilla
 ```
-* flatMap vs map, technical difference is flatmap return stream of internal collection for further processing where map return stream of single mapped element for further processing
+* flatMap vs map, technical difference is flatmap return Stream (return type of flatmap is Stream) of elements to process futher where map returns value of mapped element for further processing.
 
 #### Sort
 
