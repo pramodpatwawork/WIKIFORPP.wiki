@@ -807,6 +807,26 @@ TreeMap<Integer, String> map = ohMy.collect(Collectors.toMap(String::length, k -
 ```
 ##### Grouping, Partitioning, and Mapping
 
+###### Grouping
+
+```
+* groupingBy(Function f) -> group by keys, return hashmap of type key and list of values
+
+Map<Integer, List<String>> map = ohMy.collect(Collectors.groupingBy(String::length));
+System.out.println(map); // {5=[lions, bears], 6=[tigers]}
+
+* groupingBy(Function f, Collector dc) -> this function add a downstream collector as last argument, by default values are collected in list that parameter allowed to change collection type, like values can be collected in Set instead of List
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+Map<Integer, Set<String>> map = ohMy.collect(Collectors.groupingBy(String::length,Collectors.toSet()));System.out.println(map); // {5=[lions, bears], 6=[tigers]}
+
+* groupingBy(Function f, Supplier s, Collector dc) -> It introduces a Supplier that can modify the type of map; for instance, a TreeMap can be returned in place of the default return type HashMap.
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+TreeMap<Integer, Set<String>> map = ohMy.collect(Collectors.groupingBy(String::length,TreeMap::new,Collectors.toSet()));
+System.out.println(map); // {5=[lions, bears], 6=[tigers]}
+
+```
 
 ### Exception handling
 
