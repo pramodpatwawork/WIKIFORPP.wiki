@@ -827,6 +827,24 @@ TreeMap<Integer, Set<String>> map = ohMy.collect(Collectors.groupingBy(String::l
 System.out.println(map); // {5=[lions, bears], 6=[tigers]}
 
 ```
+##### Partitioning 
+* With partitioning, there are only two possible groups: true and false. Partitioning is like splitting a list into two parts.
+```
+* partitioningBy(Predicate p)
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+Map<Boolean, List<String>> map = ohMy.collect(Collectors.partitioningBy(s -> s.length() <= 5));
+System.out.println(map); // {false=[tigers], true=[lions, bears]}
+
+* partitioningBy(Predicate p, Collector c)
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+Map<Boolean, Set<String>> map = ohMy.collect(
+Collectors.partitioningBy(s -> s.length() <= 7,Collectors.toSet()));  // instead of downstream collector we could also use any other collector like       
+                                                                      // Collectors.counting()));, that will return output {false=0, true=3}
+System.out.println(map); // {false=[], true=[lions, tigers, bears]}
+
+```
 
 ### Exception handling
 
@@ -851,4 +869,5 @@ throw new RuntimeException(e);
 } }
 // call safe method rather than directly calling method thorwing checked exception
 Supplier<List<String>> s = TestExample::createSafe;            
+
 ```
