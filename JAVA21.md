@@ -889,7 +889,7 @@ emmasBag.forEachRemaining(System.out::print); // bird-bunny-cat-
 Spliterator<String> jillsBag = originalBagOfFood.trySplit();
 jillsBag.tryAdvance(System.out::print); // dog-
 jillsBag.forEachRemaining(System.out::print); // fish-
-
+originalBagOfFood.forEachRemaining(System.out::print); // lamb-mouse-
 ```
 
 
