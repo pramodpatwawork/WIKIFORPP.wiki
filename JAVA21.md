@@ -738,6 +738,66 @@ System.out.println(stream.count()); // Stream will be initialized here with term
 | `toMap(Function k, Function v, BinaryOperator m)` | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | `Map` |
 | `toMap(Function k, Function v, BinaryOperator m, Supplier s)` | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | `Map` |
 
+##### Examples 
+
+```
+// join
+var ohMy = Stream.of("lions", "tigers", "bears");
+String result = ohMy.collect(Collectors.joining(", "));
+System.out.println(result); // lions, tigers, bears
+
+// average
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+Double result = ohMy.collect(Collectors.averagingInt(String::length));
+System.out.println(result); // 5.333333333333333
+
+// Collect in collection
+var ohMy = Stream.of("lions", "tigers", "bears");
+TreeSet<String> result = ohMy
+.filter(s -> s.startsWith("t"))
+.collect(Collectors.toCollection(TreeSet::new));
+System.out.println(result); // [tigers]
+```
+* immutable vs mutable list
+
+```
+//mutable using collect
+Stream<String> ohMy1 = Stream.of("lions", "tigers", "bears");
+List<String> mutableList = ohMy1.collect(Collectors.toList());
+mutableList.add("zebras"); // No issues
+
+// immutable when using toList directly on stream
+Stream<String> ohMy2 = Stream.of("lions", "tigers", "bears");
+List<String> immutableList = ohMy2.toList();
+immutableList.add("zebras"); // UnsupportedOperationException
+
+```
+###### collector map opertaions
+
+* toMap(Function k, Function v) -> first argument type Function will return key, second will return value if list will contain duplicate key then method will return IllegalStateException 
+```
+var ohMy = Stream.of("lions", "tigers", "bears");
+Map<String, Integer> map = ohMy.collect(Collectors.toMap(s -> s, String::length));
+System.out.println(map); // {lions=5, bears=5, tigers=6}
+```
+* toMap(Function k, Function v, BinaryOperator m) -> will work same as above except last argument BinaryOperator which will combine values having same key
+```
+// program will concatinate lions and bears under same key (5)
+
+var ohMy = Stream.of("lions", "tigers", "bears");
+        Map<Integer, String> map = ohMy.collect(
+                Collectors.toMap(s ->
+                {
+                    return  s.length();
+                },s ->{
+                    return  s;
+                }, (s1,s2) -> {
+                    return s1 + ";" + s2;
+                }
+
+                )); // output: {5=lions;bears, 6=tigers}
+```
 ### Exception handling
 
 ```
