@@ -798,6 +798,16 @@ var ohMy = Stream.of("lions", "tigers", "bears");
 
                 )); // output: {5=lions;bears, 6=tigers}
 ```
+* toMap(Function k, Function v, BinaryOperator m, Supplier s) -> bydefault toMap returns hashmap, if you wants to change it to treeMap you can achieve it using adding supplier
+
+```
+var ohMy = Stream.of("lions", "tigers", "bears");
+TreeMap<Integer, String> map = ohMy.collect(Collectors.toMap(String::length, k -> k, (s1, s2) -> s1 + "," + s2, TreeMap::new));
+
+```
+##### Grouping, Partitioning, and Mapping
+
+
 ### Exception handling
 
 ```
