@@ -858,6 +858,39 @@ System.out.println(map); // {false=[], true=[lions, tigers, bears]}
                                 Collectors.minBy((a, b) -> a.charAt(0) - b.charAt(0)))));
         System.out.println(map); // {5=Optional[bears], 6=Optional[tigers]}
 ```
+###### Teeing
+
+* teeing is used to perform multiple operations on stream, bellow example joining string with "," as seperator as well " " as seperator. 
+```
+var list = List.of("x", "y", "z");
+Separations result = list.stream()
+.collect(Collectors.teeing(
+Collectors.joining(" "),
+Collectors.joining(","),
+(s, c) -> new Separations(s, c)));
+System.out.println(result);
+
+```
+###### Spliterator
+
+* A Spliterator provides this level of control over processing. It starts with a Collection or a stream—that is your bag of food. You call trySplit() to take some food out of the bag. The rest of the food stays in the original Spliterator object.
+
+| Method | Description |
+|--------|-------------|
+| `Spliterator<T> trySplit()` | Returns Spliterator containing ideally half of the data, which is removed from the current Spliterator. This method can be called multiple times and will eventually return null when data is no longer splittable. |
+| `void forEachRemaining(Consumer<T> c)` | Processes remaining elements in Spliterator. |
+| `boolean tryAdvance(Consumer<T> c)` | Processes a single element from Spliterator if any remain. Returns whether element was processed. |
+
+```
+var stream = List.of("bird-", "bunny-", "cat-", "dog-", "fish-", "lamb-","mouse-");
+Spliterator<String> originalBagOfFood = stream.spliterator();
+Spliterator<String> emmasBag = originalBagOfFood.trySplit();
+emmasBag.forEachRemaining(System.out::print); // bird-bunny-cat-
+Spliterator<String> jillsBag = originalBagOfFood.trySplit();
+jillsBag.tryAdvance(System.out::print); // dog-
+jillsBag.forEachRemaining(System.out::print); // fish-
+
+```
 
 
 ### Exception handling
