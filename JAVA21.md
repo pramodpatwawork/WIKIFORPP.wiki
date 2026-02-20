@@ -706,6 +706,37 @@ cats.add("KC");
 System.out.println(stream.count()); // Stream will be initialized here with terminal operation so list of 3 elements will be taken
 
 ```
+#### Collector Methods
+
+| Collector Method | Description | Return Value |
+|---|---|---|
+| `averagingDouble(ToDoubleFunction f)` | Calculates average for three core primitive types | `Double` |
+| `averagingInt(ToIntFunction f)` | Calculates average for three core primitive types | `Double` |
+| `averagingLong(ToLongFunction f)` | Calculates average for three core primitive types | `Double` |
+| `counting()` | Counts number of elements | `Long` |
+| `filtering(Predicate p, Collector c)` | Applies filter before calling downstream collector | `R` |
+| `groupingBy(Function f)` | Creates map grouping by specified function with optional map type supplier and optional downstream collector of type D | `Map<K, List<T>>` |
+| `groupingBy(Function f, Collector dc)` | Creates map grouping by specified function with optional map type supplier and optional downstream collector of type D | `Map<K, List<D>>` |
+| `groupingBy(Function f, Supplier s, Collector dc)` | Creates map grouping by specified function with optional map type supplier and optional downstream collector of type D | `Map<K, List<D>>` |
+| `joining(CharSequence cs)` | Creates single String using cs as delimiter between elements if one is specified | `String` |
+| `maxBy(Comparator c)` | Finds largest/smallest elements | `Optional<T>` |
+| `minBy(Comparator c)` | Finds largest/smallest elements | `Optional<T>` |
+| `mapping(Function f, Collector dc)` | Adds another level of collectors | `Collector` |
+| `partitioningBy(Predicate p)` | Creates map grouping by specified predicate with optional further downstream collector | `Map<Boolean, List<T>>` |
+| `partitioningBy(Predicate p, Collector dc)` | Creates map grouping by specified predicate with optional further downstream collector | `Map<Boolean, List<T>>` |
+| `summarizingDouble(ToDoubleFunction f)` | Calculates average, min, max, etc. | `DoubleSummaryStatistics` |
+| `summarizingInt(ToIntFunction f)` | Calculates average, min, max, etc. | `IntSummaryStatistics` |
+| `summarizingLong(ToLongFunction f)` | Calculates average, min, max, etc. | `LongSummaryStatistics` |
+| `summingDouble(ToDoubleFunction f)` | Calculates sum for our three core primitive types | `Double` |
+| `summingInt(ToIntFunction f)` | Calculates sum for our three core primitive types | `Integer` |
+| `summingLong(ToLongFunction f)` | Calculates sum for our three core primitive types | `Long` |
+| `teeing(Collector c1, Collector c2, BiFunction f)` | Works with results of two collectors to create new type | `R` |
+| `toList()` | Creates arbitrary type of list or set | `List` |
+| `toSet()` | Creates arbitrary type of list or set | `Set` |
+| `toCollection(Supplier s)` | Creates Collection of specified type | `Collection` |
+| `toMap(Function k, Function v)` | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | `Map` |
+| `toMap(Function k, Function v, BinaryOperator m)` | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | `Map` |
+| `toMap(Function k, Function v, BinaryOperator m, Supplier s)` | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | `Map` |
 
 ### Exception handling
 
