@@ -845,6 +845,20 @@ Collectors.partitioningBy(s -> s.length() <= 7,Collectors.toSet()));  // instead
 System.out.println(map); // {false=[], true=[lions, tigers, bears]}
 
 ```
+* mapping - mapping allow to add additional collector to provide result
+
+```
+// bellow example first group by string length and then mapping function allow next level operation to find minimum value amongst grouped value
+
+ Map<Integer, Optional<String>> map = ohMy.collect(
+                Collectors.groupingBy(
+                        String::length,
+                        Collectors.mapping(
+                                s -> s,
+                                Collectors.minBy((a, b) -> a.charAt(0) - b.charAt(0)))));
+        System.out.println(map); // {5=Optional[bears], 6=Optional[tigers]}
+```
+
 
 ### Exception handling
 
