@@ -70,7 +70,7 @@ default -> "Swordfish";
 };
 ```
 
-* Matching based on condition
+* Matching based on condition, also retu
 ```
 String getTrainer(Number height) {
         return switch (height) {
