@@ -19,6 +19,8 @@ return a + b;
 ```
 
 ### Enhanced Switch Case
+* New operator -> is added that will enable switch to return value, break is not required with new expression if you will try to use it will throw comilation error 
+
 ```
 String getAnimal(int type) {
 return switch (type) { // now switch can return choice, earlier you have to assign variable and assigned variable return out side of switch
@@ -31,7 +33,7 @@ default -> "Unknown";
 }
 ```
 
-* Bellow expression to check with String, but can not return value if you will try to assign any variable, first it will throw compilation error on break statement if you will remove breack then it will throw an exception "switch expression does not have any result expressions"
+* Bellow expression is using old syntex so can return value, you can match String case and can use break statement, if you will try to assign expression to value statement will throw exception "switch expression does not have any result expressions"
 
 ```
 switch (name) { // Switch statement
