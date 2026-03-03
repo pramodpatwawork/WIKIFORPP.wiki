@@ -86,3 +86,15 @@ String getTrainer(Number height) {
 ### Checkig empty v/s blank
 
 * blank consider whitespaces as well, like string " " will be considered as blank but will not be considered as empty.
+
+## String pool Intern
+
+```
+public String intern()
+
+
+var name = "Hello World";
+var name2 = new String("Hello World").intern(); // intern will initialize new string literal only if not avaialble in sting pool 
+System.out.println(name == name2); // true (name 2 will refer same string as name and will not initialize new string)
+
+```
