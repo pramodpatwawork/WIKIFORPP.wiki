@@ -52,3 +52,4 @@ default -> 999;
 });
 ```
 * you can not add both -> and : in same switch statement else it will give compilation error
+* Switch does also support ENUM to match case
