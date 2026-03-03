@@ -17,3 +17,35 @@ return a + b;
 }
 }
 ```
+
+### Enhanced Switch Case
+```
+String getAnimal(int type) {
+return switch (type) { // now switch can return choice, earlier you have to assign variable and assigned variable return out side of switch
+case 0 -> "Lion";
+case 1 -> "Elephant";
+case 2, 3 -> "Alligator"; // multuple cases can have same values
+case 4 -> "Crane";
+default -> "Unknown";
+};
+}
+```
+
+* Bellow expression to check with String, but can not return value if you will try to assign any variable, first it will throw compilation error on break statement if you will remove breack then it will throw an exception "witch expression does not have any result expressions"
+
+```
+switch (name) { // Switch statement
+case "Sancha": System.out.print(1); break;
+case "Jacob", "Jake": System.out.print(2); break;
+default: System.out.print(999); break;
+}
+```
+
+* Bellow will match string and can return value
+```
+System.out.println(switch (name) { // Switch expression
+case "Sancha" -> 1;
+case "Jacob", "Jake" -> 2;
+default -> 999;
+});
+```
