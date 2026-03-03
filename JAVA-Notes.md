@@ -51,3 +51,4 @@ case "Jacob", "Jake" -> 2;
 default -> 999;
 });
 ```
+* you can not add both -> and : in same switch statement else it will give compilation error
