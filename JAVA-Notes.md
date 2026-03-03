@@ -83,3 +83,6 @@ String getTrainer(Number height) {
     }
 ```
 
+### Checkig empty v/s blank
+
+* blank consider whitespaces as well, like string " " will be considered as blank but will not be considered as empty.
