@@ -53,3 +53,20 @@ default -> 999;
 ```
 * you can not add both -> and : in same switch statement else it will give compilation error
 * Switch does also support ENUM to match case
+* yield is used inside switch statement to return a specific value from switch block statement
+
+```
+var name = switch (fish) {
+case 1 -> "Goldfish";
+case 2 -> { yield "Trout"; } // yield is like return statement and returning specific value Trout
+case 3 -> {
+if (length> 10) yield "Blobfish";
+else yield "Green";  // will throw compilation error if in any case will will not be return from block
+}
+case 4 -> {
+throw new RuntimeException("Unsupported value"); // either return value or throw exception
+}
+default -> "Swordfish";
+};
+```
+
