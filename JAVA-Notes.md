@@ -70,3 +70,16 @@ default -> "Swordfish";
 };
 ```
 
+* Matching based on condition
+```
+String getTrainer(Number height) {
+        return switch (height) {
+            case Integer i when i > 10 -> "Joseph";
+            case Integer i -> "Daniel";
+            case Double num when num <= 15.5 -> "Peter";
+            case Double num -> "Kelly";
+            case Number num -> "Ralph";
+        };
+    }
+```
+
