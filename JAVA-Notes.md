@@ -31,7 +31,7 @@ default -> "Unknown";
 }
 ```
 
-* Bellow expression to check with String, but can not return value if you will try to assign any variable, first it will throw compilation error on break statement if you will remove breack then it will throw an exception "witch expression does not have any result expressions"
+* Bellow expression to check with String, but can not return value if you will try to assign any variable, first it will throw compilation error on break statement if you will remove breack then it will throw an exception "switch expression does not have any result expressions"
 
 ```
 switch (name) { // Switch statement
