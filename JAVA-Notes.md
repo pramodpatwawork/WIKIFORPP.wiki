@@ -110,7 +110,9 @@ public abstract sealed class Mammal permits Wolf {} // will not compile if Wolf 
 
 public final class Wolf extends Mammal {} // extended class either should be final
 
-public non-sealed class Wolf extends Mammal {} // or should be non-sealed elase both parrent and extended class will not get compiled
+public non-sealed class Wolf extends Mammal {} // or should be non-sealed 
+
+public sealed class Wolf extends Mammal permits XYZ {} // or again should be sealed else both parrent and extended class will not get compiled
 
 ```
 
