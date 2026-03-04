@@ -116,3 +116,18 @@ public sealed class Wolf extends Mammal permits XYZ {} // or again should be sea
 
 ```
 * Sealed classes must be declared in the same package or named module as their direct subclasses.
+* Interface can extend Sealed Interface and either can be declared as non-sealed and required to be declared as sealed.
+
+
+### Record
+
+
+```
+public record RecordDemo(int numberEggs, String name) {
+    public RecordDemo(int numberEggs, String name) { // constructor is optional
+        if (numberEggs < 0) throw new IllegalArgumentException();
+        this.numberEggs = numberEggs; // will throw error if initialization line will not be there as parameters are final
+        this.name = name;
+    }
+}
+```
