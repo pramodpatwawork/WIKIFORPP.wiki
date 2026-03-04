@@ -115,4 +115,4 @@ public non-sealed class Wolf extends Mammal {} // or should be non-sealed
 public sealed class Wolf extends Mammal permits XYZ {} // or again should be sealed else both parrent and extended class will not get compiled
 
 ```
-
+* Sealed classes must be declared in the same package or named module as their direct subclasses.
