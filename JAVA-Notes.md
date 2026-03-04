@@ -87,7 +87,7 @@ String getTrainer(Number height) {
 
 * blank consider whitespaces as well, like string " " will be considered as blank but will not be considered as empty.
 
-## String pool Intern
+### String pool Intern
 
 ```
 public String intern()
@@ -98,3 +98,19 @@ var name2 = new String("Hello World").intern(); // intern will initialize new st
 System.out.println(name == name2); // true (name 2 will refer same string as name and will not initialize new string)
 
 ```
+
+### Sealed Class
+
+* sealed: Indicates that a class or interface may only be extended/implemented by named classes or interfaces 
+* permits: Used with the sealed keyword to list the classes and interfaces allowed
+* non-sealed: Applied to a class or interface that extends a sealed class, indicating that it can be extended by unspecified classes
+
+```
+public abstract sealed class Mammal permits Wolf {} // will not compile if Wolf will not extend this sealed class
+
+public final class Wolf extends Mammal {} // extended class either should be final
+
+public non-sealed class Wolf extends Mammal {} // or should be non-sealed elase both parrent and extended class will not get compiled
+
+```
+
