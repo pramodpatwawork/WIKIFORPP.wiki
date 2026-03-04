@@ -131,3 +131,10 @@ public record RecordDemo(int numberEggs, String name) {
     }
 }
 ```
+```
+public record Crane(int numberEggs, String name) {
+ public Crane { // with no parameters
+  name = name.substring(0, 1).toUpperCase()
+ }
+}
+```
