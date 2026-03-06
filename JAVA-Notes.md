@@ -145,3 +145,33 @@ public record Book(String isbn, String title, String author, double price, int p
  Book book = new Book("978-0321765723", "The Lord of the Rings", "J.R.R. Tolkien", 22.99, 1954, 4.5, 1500, "Fantasy");
  String auther= book.auther()
 ```
+
+#### Generics
+* <?> - Unbounded wildcards
+* <? extends T> - upper bounded
+* <? super T> - lower bounded - 
+```
+List<String> x2 = new ArrayList<>();
+List<?> x1 = new ArrayList<>();
+x1 = x2; // will work 
+x1.add("abc") // will not compile as readonly list
+x2=x1 // will not compile as unbounded generics cannot be assigned to anything but only can be read.
+```
+```
+List<String> strings = new ArrayList<String>();
+strings.add("tweet");
+
+List<Object> objects = new ArrayList<Object>(strings);
+addSound(strings);
+addSound(objects)
+
+static void addSound(list) {
+list.add("quack");  // <? extends Object> will not compile as immutable list, <? super String> will work as it make sure added value must be an String or Subtype of String
+}
+```
+```
+List<? super IOException> exceptions = new ArrayList<Exception>();  // lower bounded - anything but IOException, Either should be IOEXception or subclass of IOException
+exceptions.add(new Exception()); // DOES NOT COMPILE
+exceptions.add(new IOException()); // allows adding IOException
+exceptions.add(new FileNotFoundException()); // allow adding subclass
+```
