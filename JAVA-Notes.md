@@ -228,3 +228,25 @@ var rb = ResourceBundle.getBundle("Zoo", locale);
 System.out.println(rb.getString("hello") + ", " + rb.getString("open"));
 
 ```
+
+#### Module
+
+* module-info.java (requires on root of a module)
+
+| Directive | Description |
+|-----------|-------------|
+| `exports package;` | Makes package available outside module |
+| `exports package to module;` | Makes package available outside module (to specific module) |
+| `requires module;` | Specifies another module as dependency |
+| `requires transitive module;` | Specifies another module as dependency (transitive) |
+| `opens package;` | Allows package to be used with reflection |
+| `opens package to module;` | Allows package to be used with reflection (to specific module) |
+| `provides serviceInterface with implName;` | Makes service available, class implementation can be loaded with ServiceLoader |
+| `uses serviceInterface;` | References service |
+
+```
+ServiceLoader<Tour> loader = ServiceLoader.load(serviceInterface.class);
+for (serviceInterface ser : loader)
+  // get list of all implementations of service interface
+}
+```
