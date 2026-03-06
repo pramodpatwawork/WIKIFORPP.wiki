@@ -232,6 +232,23 @@ System.out.println(rb.getString("hello") + ", " + rb.getString("open"));
 #### Module
 
 * module-info.java (requires on root of a module)
+```
+// module-info.java
+module zoo.tours.reservations {
+exports zoo.tours.reservations; 
+requires zoo.tours.api; 
+uses zoo.tours.api.Tour;  
+opens zoo.animal.talks.media to zoo.staff; 
+requires transitive zoo.animal.feeding; 
+exports package to module;
+}
+
+open module zoo.animal.talks {
+}
+
+
+
+```
 
 | Directive | Description |
 |-----------|-------------|
