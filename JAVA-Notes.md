@@ -267,3 +267,68 @@ for (serviceInterface ser : loader)
   // get list of all implementations of service interface
 }
 ```
+
+#### Thread & Concurrency
+
+```
+var builder = Thread.ofPlatform();
+Thread thread = builder.start(runnable);
+
+var builder = Thread.ofVirtual();
+Thread thread = builder.start(runnable);
+
+```
+
+```
+try (ExecutorService service =
+Executors.newSingleThreadExecutor()) {
+System.out.println("begin");
+service.execute(printInventory);
+service.execute(printRecords);
+System.out.println("end");
+}
+
+ExecutorService service = Executors.newVirtualThreadPerTaskExecutor()
+```
+
+```
+synchronized(this) { // synchronize instance method of class
+System.out.print("La la la!");
+}
+
+static void dance() { // synchronize static method of class 
+synchronized(SheepManager.class) {
+System.out.print("Time to dance!");
+}
+}
+
+static synchronized void dance() { // synchroizing directly method
+System.out.print("Time to dance!");
+}
+
+```
+
+* ReentrantLock : Ability to request a lock without blocking.
+
+```
+// Implementation #2 with a Lock
+var myLock = new ReentrantLock();
+try {
+myLock.lock();
+// Protected code
+} finally {
+myLock.unlock();
+}
+
+myLock.tryLock() // Requests lock and returns immediately. Returns boolean indicating whether lock was successfully acquired.
+
+myLock.tryLock(long timeout, TimeUnit unit) // will wait till timeout to acquire lock.
+
+lock.writeLock().lock(); // will give read lock
+lock.readLock().lock(); // will give write lock
+
+
+System.out.println(myLock.getReadLockCount()); // will check on that moment how many read lock are applied on resource
+
+System.out.println(myLock.isWriteLocked()); // return true is lock is acquired by another thread
+```
