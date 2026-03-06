@@ -189,3 +189,15 @@ for (Throwable t: e.getSuppressed())
  System.out.println("Suppressed:"+t.getMessage()); 
 }
 ``` 
+
+#### Date Time
+* set timezone
+```
+        Date now = new Date();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        // Set timezone to UTC
+        sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+        
+        // Format the Date into a UTC string
+        String utcTime = sdf.format(now);
+```
