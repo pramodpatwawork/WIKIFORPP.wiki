@@ -138,3 +138,10 @@ public record Crane(int numberEggs, String name) {
  }
 }
 ```
+
+```
+public record Book(String isbn, String title, String author, double price, int publicationYear, double rating, int salesCount, String genre) {}
+
+ Book book = new Book("978-0321765723", "The Lord of the Rings", "J.R.R. Tolkien", 22.99, 1954, 4.5, 1500, "Fantasy");
+ String auther= book.auther()
+```
