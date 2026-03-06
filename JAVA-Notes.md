@@ -120,7 +120,7 @@ public sealed class Wolf extends Mammal permits XYZ {} // or again should be sea
 
 
 ### Record
-
+* Record is immutable class
 
 ```
 public record RecordDemo(int numberEggs, String name) {
