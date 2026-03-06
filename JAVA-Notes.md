@@ -190,7 +190,7 @@ for (Throwable t: e.getSuppressed())
 }
 ``` 
 
-#### Date Time
+#### Date Time & locale 
 * set timezone
 ```
         Date now = new Date();
@@ -200,4 +200,31 @@ for (Throwable t: e.getSuppressed())
         
         // Format the Date into a UTC string
         String utcTime = sdf.format(now);
+```
+* initialize locale
+```
+Locale l1 = new Locale.Builder()
+.setLanguage("en")
+.setRegion("US")
+.build();
+
+```
+* Setting default locale
+```
+Locale locale = Locale.of("fr");
+Locale.setDefault(locale);
+```
+* Loading and use resource bundle based on locale
+```
+Zoo_en.properties
+hello=Hello
+open=The zoo is open
+
+Zoo_fr.properties
+hello=Bonjour
+open=Le zoo est ouvert
+
+var rb = ResourceBundle.getBundle("Zoo", locale);
+System.out.println(rb.getString("hello") + ", " + rb.getString("open"));
+
 ```
