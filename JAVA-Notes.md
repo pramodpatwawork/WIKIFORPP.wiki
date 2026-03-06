@@ -175,3 +175,17 @@ exceptions.add(new Exception()); // DOES NOT COMPILE
 exceptions.add(new IOException()); // allows adding IOException
 exceptions.add(new FileNotFoundException()); // allow adding subclass
 ```
+
+#### Exception
+
+* Finally block will executed always, whether try or catch both block will throw exception
+* If return statement will be written in try, catch and finally all 3 then finally value will get returned.
+* Only one situation when finally will not get executed is when someone will write system.exit(0) in try block.
+* Try with resource will manage closing resource of class which will extend Autoclosable and in case of custom class close method must be override.
+* Scope of resources initialized in try with resource block will only be inside try block, variables can not be accessed in catch and finally block.
+* If multiple exception will be thrown by program from multiple blocks then exception message will only print primary exception message. to print other exception thrown Supressed method requires to be called. bellow is example to call suppressed exception.
+```
+for (Throwable t: e.getSuppressed())
+ System.out.println("Suppressed:"+t.getMessage()); 
+}
+``` 
