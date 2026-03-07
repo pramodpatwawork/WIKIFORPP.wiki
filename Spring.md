@@ -173,3 +173,14 @@ public String callHello() {
 ```
 https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-feign.html
 ```
+
+* Rest Controller Advice 
+```
+@RestControllerAdivce
+class adivce{
+
+@ExceptionHandler(Exception.class)
+public ProblemDetail handleException(Exception ex){
+return ProblemDetail.forStatusDetail(HttpStatusCode.INTERNAL_SERVER_ERROR, e.getMessage())
+}
+```
