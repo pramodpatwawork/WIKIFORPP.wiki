@@ -136,3 +136,36 @@ Accept: application/json;version=2.0"
 
 
 ```
+#### SpringBoot Rest clients
+* RestTemplate
+* @FeignClient
+* RestClient (Advance Rest Client)
+* WebClient 
+
+```
+public String callHello() {
+
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(Duration.ofSeconds(1L)); // Connection timeout
+        factory.setReadTimeout(Duration.ofSeconds(5L));    // Response (read) timeout
+
+        RestClient client = RestClient.builder()
+                .requestFactory(factory)
+                .build();
+
+        return  client.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/" + "123")
+                        .queryParam("param1", "value1")
+                        .queryParam("param2", "value2")
+                        .build())
+                .header("Content-Type", "application/json")
+                .retrieve()
+                .onStatus(status -> status.value() == HttpStatus.BAD_REQUEST.value(), (request, response) -> {
+                    // You can log the error, read the response body, and throw a specific exception
+                    throw new RuntimeException("Client error: " + response.getStatusCode());
+                })
+                .body(String.class);
+
+    }
+```
