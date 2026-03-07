@@ -184,3 +184,36 @@ public ProblemDetail handleException(Exception ex){
 return ProblemDetail.forStatusDetail(HttpStatusCode.INTERNAL_SERVER_ERROR, e.getMessage())
 }
 ```
+
+* BeanValidation : add depedency spring-boot-starter-validation
+* inbuilt properties validation @NotNull(message="error message"), @NotBlank(message="error message"), @Min(100,message="error message"), Max(1000, message="errormessage")
+* Exception can be handle by rest controller advice by handling exception MethodArgumentNotValidException.
+
+* Spring Profile: 
+
+```
+bellow command will activate profile and will load external configuration
+java -jar myapp.jar --spring.profiles.active=prod --spring.config.location=file:/path/to/external-config.properties
+
+you can also activate profile by mentioning it in applcation.properties file
+```
+* profile specific configuration
+
+```
+application-dev.properties or application-dev.yml
+application-prod.properties or application-prod.yml
+application-test.properties or application-test.yml
+```
+```
+@Profile("prod")
+@Configuration
+public class ProdDataSourceConfig {
+
+    @Bean
+    public DataSource dataSource() {
+        // Create a data source for production (e.g., MySQL)
+        return new MysqlDataSource();
+    }
+}
+```
+
