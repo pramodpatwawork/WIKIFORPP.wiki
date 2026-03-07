@@ -189,6 +189,37 @@ return ProblemDetail.forStatusDetail(HttpStatusCode.INTERNAL_SERVER_ERROR, e.get
 * inbuilt properties validation @NotNull(message="error message"), @NotBlank(message="error message"), @Min(100,message="error message"), Max(1000, message="errormessage")
 * Exception can be handle by rest controller advice by handling exception MethodArgumentNotValidException.
 
+* Custom Bean Validation
+```
+// defining annotation interface and mention validator class
+
+@Constraint(validatedBy = CorrectPhoneValidator.class)
+@Target({ElementType.PARAMETER, ElementType.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface CorrectNumber {
+
+    String message() default "Invalid phone number.";
+
+    Class<?>[] groups() default {};
+
+    Class<? extends Payload>[] payload() default {};
+
+}
+
+// implement validator class by implement ConstraintValidator
+public class CorrectPhoneValidator implements ConstraintValidator<CorrectNumber, String> {
+
+    private final Logger log = LoggerFactory.getLogger(CorrectPhoneValidator.class);
+
+    @Override
+    public boolean isValid(String phoneNumber, ConstraintValidatorContext constraintValidatorContext) {
+
+// use it like bellow
+@CorrectNumber
+private String phoneNumber;
+
+```
+
 * Spring Profile: 
 
 ```
