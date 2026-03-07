@@ -11,4 +11,26 @@
 * you can access application properties by @Value(${abc.xyz}), by Autowiring spring Enviroment or @ConfigurationProperties("spring.datasource.*")
 * @PreDestroy and @PostConstruct called in side a bean and will be triggered just before destroying or initializing bean.
 * BranPostProcessor interface is having methods postProcessBeforeInitialization and postProcessAfterInitialization, both are called on application context intialization and not for each bean initialization.
+* @RestController v/s @Controller -> Controller is implementing Component annotation where RestController implements Controller and @ResponseBody, 
+
+```
+// if @Controller then 
+//will look for welcome.html
+@GetMapping("/hello")
+    public String main(Model model) {
+             return "welcome";
+}
+// wiil return string
+ @GetMapping("/hello")
+ @ResponseBody
+    public String main(Model model) {
+             return "welcome";
+}
+
+// will return string
+ @GetMapping("/hello")
+    public ResponseEntity<String> main(Model model) {
+             return ResponseEntity.of(Optional.of("welcome"));
+    }
+```
 
