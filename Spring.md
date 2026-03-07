@@ -65,3 +65,74 @@ class EmployeeNotFoundAdvice {
   }
 
 ```
+
+* specify API version
+
+```
+in urls:
+
+@GetMapping(value = "/{version}/users", version = "1.0")
+public List<User> findAllv1() {
+    return userRepository.findAll();
+}
+@GetMapping(value = "/users", version = "2.0")
+public List<UserDTOv2> getUsersV2() {
+    return userRepository.findAll()
+        .stream()
+        .map(userMapper::toV2)
+        .collect(Collectors.toList());
+}
+
+// version control configuration
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer configurer) {
+        configurer
+                // Choose ONE of these approaches (they cannot be mixed)
+                //.usePathSegment(1)                              // Path-based: /api/v1/users
+                //.useRequestHeader("X-API-Version")              // Header-based
+                //.useQueryParam("version")                       // Query parameter-based
+                .useMediaTypeParameter(MediaType.APPLICATION_JSON, "version")  // Media type
+                .addSupportedVersions("1.0","2.0")
+                .setDefaultVersion("1.0")
+                .setVersionParser(new ApiVersionParser());
+    }
+}
+// if version in path
+.usePathSegment(1)  // Index of the path segment containing version // example GET /api/v1/users  # Version 1
+spring.mvc.apiversion.use.path-segment=1 // in property file
+
+// if version defined in X-API-Version
+configurer.useRequestHeader("X-API-Version"); // in java, 
+
+request example 
+"GET /api/users 
+X-API-Version: 2.0"
+spring.mvc.apiversion.use.header=X-API-Version // in property file
+
+// 
+
+// in query 
+configurer.useQueryParam("version"); // ?version=1
+spring.mvc.apiversion.use.query-parameter=version
+
+public List<UserDTOv1> listUsersV1(@RequestParam String version)
+
+// media type
+@GetMapping(value = "/users/media", version = "1.0", produces = "application/json")
+public List<UserDTOv1> getUsersMediaV1()
+
+configurer.useMediaTypeParameter(MediaType.APPLICATION_JSON, "version");
+spring.mvc.apiversion.use.media-type-parameter[application/json]=version
+
+Example
+"
+GET /api/users/media
+Accept: application/json;version=2.0"
+
+
+
+```
