@@ -267,3 +267,21 @@ List<User> users = entityManager.createQuery("SELECT u FROM User u", User.class)
     .getResultList();
 ```
 
+
+junit
+
+```
+@ExtendWith(MockitoExtension.class) - to add mockito
+@Mock - to mock any depedencies
+@InjectMocks - to mock depedencies of mock class
+Mockito.when(method calling).thenReturn("value")
+
+@WebMvcTest(ProductController.class) to create test class of controller
+@MockBean to mock depedency and final code
+
+when(productService.getMsg()).thenReturn(expected); // Mockito
+        mockMvc.perform(get("/products"))
+               .andExpect(status().isOk())
+               .andExpect(content().string(expected));
+
+```
