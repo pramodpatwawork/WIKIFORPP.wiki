@@ -14,6 +14,11 @@
 * @RestController v/s @Controller -> Controller is implementing Component annotation where RestController implements Controller and @ResponseBody, 
 
 ```
+@Controller
+@ResponseBody
+public @interface RestController
+
+
 // if @Controller then 
 //will look for welcome.html
 @GetMapping("/hello")
@@ -34,3 +39,29 @@
     }
 ```
 
+```
+@PostMapping("/employees")
+ResponseEntoity<Employee> newEmployee(@RequestBody Employee newEmployee) {
+return ResponseEntity.status(HttpStatus.CREATED).
+                header("hheader","hello").
+                body("hello");
+}
+
+@GetMapping("/employees/{id}")
+Employee one(@PathVariable Long id)
+
+
+
+```
+* global exception handling
+```
+@RestControllerAdvice
+class EmployeeNotFoundAdvice {
+
+  @ExceptionHandler(EmployeeNotFoundException.class)
+  @ResponseStatus(HttpStatus.NOT_FOUND)
+  String employeeNotFoundHandler(EmployeeNotFoundException ex) {
+    return ex.getMessage();
+  }
+
+```
