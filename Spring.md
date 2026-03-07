@@ -138,7 +138,7 @@ Accept: application/json;version=2.0"
 ```
 #### SpringBoot Rest clients
 * RestTemplate
-* @FeignClient
+* @FeignClient - declarative rest client, part of spring cloud starter project (spring-cloud-starter-openfeign), requires to add @EnableFeignClients on main class and @FeignClient on client class
 * RestClient (Advance Rest Client)
 * WebClient 
 
