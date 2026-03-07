@@ -248,3 +248,22 @@ public class ProdDataSourceConfig {
 }
 ```
 
+* JPA is specification, Hibernate is its implementation, SpringDataJPA is abstraction on top of JPA and that uses Hibernate as JPA provider
+* For SQL query you have to use nativeQuery=true in @Query
+* Specification interface is used to create dynamic where clause, and can be pass to findAll method.
+* Projection is used to featch specific fields rather than complete object
+* Optimistic Locking Failure -> optimistic lock can be aquired by defining version property in Entity using annotion @Version. after adding this if two thread will try to access same row/emtity and will modify thier value then prgram will throw error.
+* N+1 problem can be solved by setting fetch mode to eager or use join query in JPQL
+```
+ @OneToMany(mappedBy = "order", fetch = FetchType.EAGER)
+    private Set<OrderItem> items = new HashSet<>();
+```
+* pagination can be achieve by bellow code
+
+```
+List<User> users = entityManager.createQuery("SELECT u FROM User u", User.class)
+    .setFirstResult(pageNumber * pageSize)
+    .setMaxResults(pageSize)
+    .getResultList();
+```
+
