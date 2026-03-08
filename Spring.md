@@ -299,6 +299,22 @@ List<Person> foundPersons = personRepository.findAll(example);
 ```
 * Limitations it can not cover coplex inner queries
 
+* Projections - used to get selective fields rather than complete object
+
+```
+public interface UserSummaryProjection {
+    String getFirstName();
+    String getEmail();
+    int getOrderCount();
+}
+
+// using projection object
+public interface UserRepository extends JpaRepository<User, Long> {
+    @Query("SELECT u.firstName as firstName, u.email as email, COUNT(o) as orderCount " +
+           "FROM User u LEFT JOIN u.orders o GROUP BY u")
+    List<UserSummaryProjection> findUserSummaries();
+}
+```
 
 ### junit
 
