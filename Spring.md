@@ -267,8 +267,40 @@ List<User> users = entityManager.createQuery("SELECT u FROM User u", User.class)
     .getResultList();
 ```
 
+* QBE - Query By Example
 
-junit
+```
+public interface PersonRepository extends JpaRepository<Person, Long> {
+    // JpaRepository provides methods like findAll(Example<S> example)
+}
+
+```
+* Probe/Prob Entity: An actual instance of the domain object with the fields populated that you want to use as criteria for the search. Null fields are ignored by default. Primitive types, however, are always included unless explicitly ignored.
+
+```
+Person person = new Person();
+person.setFirstName("Jon");
+person.setLastName("Snow");
+```
+* Create an ExampleMatcher (Optional): Configure how the fields should be matched. If omitted, default matching (exact match, ignore nulls, store-specific string matching) is used.
+
+```
+ExampleMatcher matcher = ExampleMatcher.matching()
+    .withMatcher("firstName", ExampleMatcher.GenericPropertyMatchers.startsWith())
+    .withMatcher("lastName", ExampleMatcher.GenericPropertyMatchers.endsWith().ignoreCase());
+// Use matchingAny() to create OR queries, default is matchingAll() (AND).
+
+```
+* Example: Consists of the probe and the ExampleMatcher. This immutable object is used to create the final query
+```
+Example<Person> example = Example.of(person, matcher);
+
+List<Person> foundPersons = personRepository.findAll(example);
+```
+* Limitations it can not cover coplex inner queries
+
+
+### junit
 
 ```
 @ExtendWith(MockitoExtension.class) - to add mockito
@@ -285,3 +317,4 @@ when(productService.getMsg()).thenReturn(expected); // Mockito
                .andExpect(content().string(expected));
 
 ```
+
